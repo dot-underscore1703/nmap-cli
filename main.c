@@ -53,69 +53,46 @@ void slow_comphensive_scan(char ip_adress[512]) {
 }
 
 int main() {
-    char ip_adress[512];
+    char ip_address[512];
     int option;
     system("clear");
-    printf("      __                           ___   __   _____ \n");
-    printf("  /\\ \\ \\_ __ ___   __ _ _ __     / __\\ / /   \\_   \\\n");
-    printf(" /  \\/ / '_ ` _ \\ / _` | '_ \\   / /   / /     / /\\/\n");
-    printf("/ /\\  /| | | | | | (_| | |_) | / /___/ /___/\\/ /_  \n");
-    printf("\\_\\ \\/ |_| |_| |_|\\__,_| .__/  \\____/\\____/\\____/  \n");
-    printf("                       |_|                         \n");
-    printf("------------------------------------------------------------ \n");
-    printf("--------------------------OPTIONS-------------------------- \n");
-    printf("----------------------------------------------------------- \n");
-    printf("1: INTENSE SCAN \n");
-    printf("2: INTENSE SCAN PLUS UDP\n");
-    printf("3 : INTENSE SCAN ALL TCP PORTS\n");
-    printf("4 : INTENSE SCAN NO PING\n");
-    printf("5 : PING SCAN\n");
-    printf("6 : QUICK SCAN\n");
-    printf("7 : QUICK SCAN PLUS\n");
-    printf("8 : QUICK TRACEROUTE\n");
-    printf("9 : REGULAR SCAN\n");
-    printf("10 : SLOW COMPHENSIVE SCAN\n");
-    printf("11 :QUIT NMAP\n");
-    printf("Enter OPTION: ");
+    printf(
+        "      __                           ___   __   _____ \n"
+        "  /\\ \\ \\_ __ ___   __ _ _ __     / __\\ / /   \\_   \\\n"
+        " /  \\/ / '_ ` _ \\ / _` | '_ \\   / /   / /     / /\\/\n"
+        "/ /\\  /| | | | | | (_| | |_) | / /___/ /___/\\/ /_  \n"
+        "\\_\\ \\/ |_| |_| |_|\\__,_| .__/  \\____/\\____/\\____/  \n"
+        "                       |_|                         \n");
+        "------------------------------------------------------------ \n"
+        "--------------------------OPTIONS-------------------------- \n"
+        "----------------------------------------------------------- \n"
+        "1  : INTENSE SCAN \n"
+        "2  : INTENSE SCAN PLUS UDP\n"
+        "3  : INTENSE SCAN ALL TCP PORTS\n"
+        "4  : INTENSE SCAN NO PING\n"
+        "5  : PING SCAN\n"
+        "6  : QUICK SCAN\n"
+        "7  : QUICK SCAN PLUS\n"
+        "8  : QUICK TRACEROUTE\n"
+        "9  : REGULAR SCAN\n"
+        "10 : SLOW COMPHENSIVE SCAN\n"
+        "11 : QUIT NMAP\n"
+    printf("Enter OPTION: "
     scanf("%d",&option);
-    if (option == 11) {
-        exit(0);
+    if (option == 11) exit(0);
+    printf("Please enter IP address: ");
+    scanf("%511s",ip_address);
+    switch(option){
+        case 1: intense_scan(ip_address); break;
+        case 2: intense_scan_plus_UDP(ip_address); break;
+        case 3: intense_scan_all_TCP_ports(ip_address); break;
+        case 4: intense_scan_no_ping(ip_address); break;
+        case 5: ping_scan(ip_address); break;
+        case 6: quick_scan(ip_adress); break;
+        case 7: quick_scan_plus(ip_address); break;
+        case 8: quick_traceroute(ip_address); break;
+        case 9: regular_scan(ip_address); break;
+        case 10: slow_comphensive_scan(ip_address); break;
+        default: printf("Invalid option!\n"); break;
     }
-    printf("Please enter IP adress :");
-    scanf("%511s",ip_adress);
-        if (option == 1) {
-            intense_scan(ip_adress);
-        }
-        else if(option == 2){
-            intense_scan_plus_UDP(ip_adress);
-        }
-        else if(option == 3) {
-            intense_scan_all_TCP_ports(ip_adress);
-        }
-        else if(option == 4) {
-            intense_scan_no_ping(ip_adress);
-
-        }
-        else if(option == 5) {
-            ping_scan(ip_adress);
-        }
-        else if(option == 6) {
-            quick_scan(ip_adress);
-        }
-        else if(option == 7) {
-            quick_scan_plus(ip_adress);
-        }
-        else if (option == 8) {
-            quick_traceroute(ip_adress);
-        }
-        else if (option == 9) {
-            regular_scan(ip_adress);
-        }
-        else if (option == 10) {
-            slow_comphensive_scan(ip_adress);
-        }
-        else {
-         printf("Invalid option");
-        }
-
-    }
+}
